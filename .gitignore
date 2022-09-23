@@ -9,5 +9,5 @@ bin/*
 .DS_Store
 
 # Ignore .vscode stuff
-ray-trace.code-workspace
-.vscode/*
+#ray-trace.code-workspace
+#.vscode/*
