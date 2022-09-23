@@ -15,7 +15,9 @@
 #include "RTPolygon.h"
 #include "RTSphere.h"
 #include <fstream>
-#include <string.h>
+#include <string>
+
+using std::string;
 
 // ============================ IMPLEMENTATION ==================================
 
@@ -65,7 +67,7 @@ RTWorld::~RTWorld()
 // -----------------------
 RTStatus RTWorld::read(const char *path)
 {
-	char      buf[256];
+	string buf;
 	RTBoolean done = kFalse;
 	
 	std::ifstream input(path);
@@ -74,25 +76,25 @@ RTStatus RTWorld::read(const char *path)
 		
 	// 	read objects from file
 	while ( input >> buf && !done) {
-		if ( strcmp(buf,"CAMERA") == 0 )
+		if ( buf == "CAMERA" )
 			input >> camera;
-		else if ( strcmp(buf,"AMBIENT") == 0 )
+		else if ( buf == "AMBIENT" )
 			input >> ambientColor;
-		else if ( strcmp(buf,"BACKGROUND") == 0 )
+		else if ( buf == "BACKGROUND" )
 			input >> backgroundColor;
-		else if ( strcmp(buf,"MAX_DEPTH") == 0 )
+		else if ( buf == "MAX_DEPTH" )
 			input >> maxDepth;
-		else if ( strcmp(buf,"LIGHT") == 0 ) {
+		else if ( buf == "LIGHT" ) {
 			RTPointLight *light = new RTPointLight;
 			input >> *light;
 			lights.push_back(light);
 		} 
-		else if ( strcmp(buf,"SPHERE") == 0 ) {
+		else if ( buf == "SPHERE" ) {
 			RTSphere *sphere = new RTSphere;
 			input >> *sphere;
 			objects.push_back(sphere);
 		} 
-		else if ( strcmp(buf,"POLYGON") == 0 ) {
+		else if ( buf == "POLYGON" ) {
 			RTPolygon *poly = new RTPolygon;
 			input >> *poly;
 			objects.push_back(poly);
